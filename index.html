@@ -174,7 +174,7 @@ let NEWS=[], REAL=[];
 async function load(){
   try{
     const r=await fetch("https://julietacatini-hash.github.io/brief-fintech/data/noticias.json",{cache:"no-store"}); const d=await r.json();
-    NEWS=(d.noticias||[]).filter(n=>n.categoria!=="ten").map(n=>({t:n.titulo,u:(n.enlaces&&n.enlaces[0]?.url)||n.url,f:(n.enlaces&&n.enlaces[0]?.nombre)||n.fuente,d:new Date(n.fecha),h:" "+norm(n.titulo+" "+(n.resumen||""))+" ",ar:n.region==="ar"}));
+    NEWS=(d.noticias||[]).filter(n=>n.categoria!=="ten").map(n=>({t:n.titulo,u:(n.enlaces&&n.enlaces[0]?.url)||n.url,f:(n.enlaces&&n.enlaces[0]?.nombre)||n.fuente,d:new Date(n.fecha),r:(n.resumen||"").replace(/\s+/g," ").trim(),h:" "+norm(n.titulo+" "+(n.resumen||""))+" ",ar:n.region==="ar"}));
   }catch{ NEWS=[]; }
   renderRel(); renderRofIdle(); renderSim(); renderRefs();
 }
@@ -198,6 +198,16 @@ $("rof-gen").addEventListener("click",()=>{
   $("rof-fakes").value=(ex?ex+"\n":"")+nuevos.join("\n"); store.set("rof-fakes",$("rof-fakes").value);
 });
 let game=null, tick=null;
+const REALES_FIJAS=[{t:'La tarjeta Cocos ya se usa en más de 50 países y suma "Real Cocos", ~10% más barato que Pix en Brasil',real:true,f:"Post de LinkedIn · Cocos",autor:"Nicolás Mindlin · Cocos",d:new Date("2026-11-27T14:45"),img:"img/cocos.jpg",li:true,cita:"En Cocos buscamos constantemente nuevas alternativas para ofrecerles mejores condiciones a nuestros usuarios…",u:"https://lnkd.in/p/d6M-N--j"}];
+const FUENTES_F=["Infobae","iProfesional","Ámbito","El Cronista","La Nación","Clarín","LinkedIn · post","iProUP"];
+const RES_F=["La compañía confirmó que la función estará disponible en las próximas semanas para todos sus usuarios, y adelantó que la primera etapa será en AMBA.","Fuentes de la empresa explicaron que la novedad ya está en prueba con un grupo reducido de clientes y que se habilitará de manera gradual.","Según el anuncio, la herramienta busca simplificar la operatoria diaria y competir con las principales billeteras del mercado.","El lanzamiento se presentó en un evento con la prensa y se suma a otras novedades que la firma viene incorporando este año."];
+const fecha=d=>d?new Date(d).toLocaleDateString("es-AR",{day:"numeric",month:"long"}):"";
+const corto=t=>t&&t.length>220?t.slice(0,217).replace(/\s\S*$/,"")+"…":(t||"");
+const lkd=t=>"https://www.linkedin.com/search/results/content/?keywords="+encodeURIComponent(t.split(" ").slice(0,8).join(" "));
+const card=(r,rev)=>`<div style="background:#fff;color:#23243A;border-radius:18px;overflow:hidden;max-width:760px;margin:10px 0 16px;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,.25)">${r.img?`<img src="${esc(r.img)}" alt="" style="width:100%;display:block">`:""}<div style="padding:22px 26px">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><span style="width:34px;height:34px;border-radius:50%;background:${r.li?"#0A66C2":"#23243A"};color:${r.li?"#fff":"#C8E97E"};display:grid;place-items:center;font-weight:700">${r.li?"in":esc((r.f||"?")[0])}</span><b>${esc(rev&&r.autor?r.autor:(r.f||""))}</b><span style="color:#8a8ca0;font-size:.85rem">· ${fecha(r.d)}</span></div>
+  <p style="font-size:clamp(1.3rem,3vw,2rem);font-weight:700;line-height:1.2;margin:0 0 10px">${esc(r.t)}</p>
+  ${r.r?`<p style="margin:0;color:#4a4c63;line-height:1.45">${esc(corto(r.r))}</p>`:""}${rev&&r.cita?`<p style="margin:8px 0 0;color:#6b6d82;font-style:italic">"${esc(r.cita)}"</p>`:""}</div></div>`;
 function renderRofIdle(){
   $("rof-stage").innerHTML=`<p class="kicker">/ REAL O FAKE</p><p class="headline">¿Lo lanzó de verdad la competencia o lo inventó alguien del equipo?</p>
   <p class="muted" style="max-width:52ch">Proyectá esta pantalla. En cada ronda aparece un titular, hay 10 segundos para votar levantando la mano y después se revela la respuesta. Con fakes buenos, gana quien conoce de verdad el mercado.</p>
@@ -206,24 +216,24 @@ function renderRofIdle(){
 $("rof-start").addEventListener("click",()=>{
   const fakes=$("rof-fakes").value.split("\n").map(s=>s.trim()).filter(Boolean).map(t=>({t,real:false}));
   if(fakes.length<3){ const nuevos=shuffle(QUE).slice(0,5).map(q=>({t:`${pick(QUIEN)} ${q}`,real:false})); fakes.push(...nuevos); }
-  const reales=shuffle(REAL).slice(0,6).map(n=>({t:n.t,real:true,u:n.u,f:n.f}));
-  if(!reales.length){ $("rof-stage").innerHTML='<p class="headline">No hay novedades reales cargadas todavía.</p>'; return; }
+  const reales=[...REALES_FIJAS.map(x=>({...x})),...shuffle(REAL).slice(0,6-REALES_FIJAS.length).map(n=>({t:n.t,real:true,u:n.u,f:n.f,r:n.r,d:n.d}))];
+  fakes.forEach(f=>{f.f=pick(FUENTES_F);f.r=pick(RES_F);f.d=new Date(Date.now()-Math.random()*6*864e5);});
   game={rondas:shuffle([...reales,...shuffle(fakes).slice(0,Math.max(4,10-reales.length))]).slice(0,10),i:0,ok:0};
   $("v-rof").scrollIntoView({block:"start"}); ronda();
 });
 function ronda(){
   clearInterval(tick);
   const r=game.rondas[game.i]; let s=10;
-  const draw=()=>{$("rof-stage").innerHTML=`<p class="kicker">/ RONDA ${game.i+1} DE ${game.rondas.length}</p><p class="headline">${esc(r.t)}</p><div class="count">${s}</div><div class="big2"><span class="pill lime">Real: mano arriba</span><span class="pill hot">Fake: mano abajo</span></div><button class="btn ghost" type="button" data-rof="reveal">Revelar ya</button>`;};
+  const draw=()=>{$("rof-stage").innerHTML=`<p class="kicker">/ RONDA ${game.i+1} DE ${game.rondas.length}</p>${card(r)}<div class="count">${s}</div><div class="big2"><span class="pill lime">Real: mano arriba</span><span class="pill hot">Fake: mano abajo</span></div><button class="btn ghost" type="button" data-rof="reveal">Revelar ya</button>`;};
   draw();
   tick=setInterval(()=>{ s--; if(s<=0){ clearInterval(tick); reveal(); } else draw(); },1000);
 }
 function reveal(){
   clearInterval(tick);
   const r=game.rondas[game.i], last=game.i>=game.rondas.length-1;
-  $("rof-stage").innerHTML=`<p class="kicker">/ RONDA ${game.i+1} DE ${game.rondas.length}</p><p class="headline">${esc(r.t)}</p>
+  $("rof-stage").innerHTML=`<p class="kicker">/ RONDA ${game.i+1} DE ${game.rondas.length}</p>${card(r,true)}
     <p class="verdict ${r.real?"real":"fake"}">${r.real?"REAL":"FAKE"}</p>
-    ${r.real?`<p class="muted">Salió en ${esc(r.f)} · <a href="${esc(r.u)}" target="_blank" rel="noopener">ver la nota</a></p>`:`<p class="muted">Lo inventó alguien del equipo. ¿Quién fue? ¿Y lo haríamos?</p>`}
+    ${r.real?`<p class="muted">Salió en ${esc(r.f)} · <a href="${esc(r.u)}" target="_blank" rel="noopener">${r.li?"ver el post":"ver la nota"}</a> · <a href="${lkd(r.t)}" target="_blank" rel="noopener">buscar en LinkedIn</a></p>`:`<p class="muted">Lo inventó alguien del equipo. ¿Quién fue? ¿Y lo haríamos?</p>`}
     <button class="btn" type="button" data-rof="${last?"end":"next"}">${last?"Terminar":"Siguiente"}</button>`;
 }
 document.addEventListener("click",e=>{
@@ -231,7 +241,7 @@ document.addEventListener("click",e=>{
   const a=b.dataset.rof;
   if(a==="reveal") reveal();
   else if(a==="next"){ game.i++; ronda(); }
-  else if(a==="end"){ $("rof-stage").innerHTML=`<p class="kicker">/ FIN DE LA PARTIDA</p><p class="headline">¿Qué fake les gustaría que fuera real?</p><p class="muted" style="max-width:48ch">Elijan uno entre todos y bájenlo a una idea para Link Celular, Home Banking o cajeros. Esa es la tarea de la semana.</p><button class="btn" type="button" id="rof-again">Otra partida</button>`; }
+  else if(a==="end"){ $("rof-stage").innerHTML=`<p class="kicker">/ FIN DE LA PARTIDA</p><p class="headline">¿Qué fake les gustaría que fuera real?</p><p class="muted" style="max-width:48ch">Elijan uno entre todos y bájenlo a una idea para Link Celular, Home Banking o cajeros. Esa es la tarea de la semana.</p>${(()=>{const rs=game.rondas.filter(x=>x.real);return rs.length?`<h3 style="margin-top:22px">Para revisar después</h3><ul style="text-align:left;max-width:760px">${rs.map(x=>`<li style="margin:6px 0">${esc(x.t)} <span class="muted">· ${esc(x.f)}</span><br><a href="${esc(x.u)}" target="_blank" rel="noopener">ver la nota</a> · <a href="${lkd(x.t)}" target="_blank" rel="noopener">LinkedIn</a></li>`).join("")}</ul>`:"";})()}<button class="btn" type="button" id="rof-again">Otra partida</button>`; }
 });
 document.addEventListener("click",e=>{ if(e.target.id==="rof-again") $("rof-start").click(); });
 
