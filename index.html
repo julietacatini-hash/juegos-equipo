@@ -225,6 +225,30 @@ textarea{width:100%;min-height:110px;border-radius:14px;border:1.5px solid var(-
 .xm-bt{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
 .btn.xm-go{background:#d62f3a;color:#fff}
 @media (max-width:820px){.xm-in{grid-template-columns:1fr;justify-items:center;text-align:center}}
+.jr-back{all:unset;cursor:pointer;position:absolute;top:0;left:0;z-index:2;padding:12px 20px;border-radius:999px;background:rgba(0,0,0,.22);color:#F1F2F7;font-weight:600}
+.jr{width:100%;max-width:1000px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.jr-t{margin:6px 0 0;font-size:clamp(1.5rem,2.6vw,2.1rem);font-weight:600;letter-spacing:-.01em}
+.jr-tab{display:grid;width:100%;text-align:left;align-items:center;row-gap:0}
+.jr-tab>div{padding:9px 10px;border-top:1px solid rgba(255,255,255,.08)}
+.jr-tab>.jr-h{border-top:0}
+.jr-eq{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.jr-eq b{color:#75F493}
+.jr-rep{display:flex;align-items:center;gap:8px;font-size:.82rem;color:#F1F2F7}
+.jr-rep img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+.jr-c b{display:block;font-size:1.02rem}.jr-c span{display:block;font-size:.82rem;color:#9DBFC2;margin-top:2px;line-height:1.35}
+.jr-sc{display:flex;justify-content:center;gap:4px}
+.jr-sc button{all:unset;cursor:pointer;width:34px;height:34px;border-radius:50%;text-align:center;line-height:34px;font-weight:600;background:rgba(0,0,0,.22);color:#F1F2F7}
+.jr-sc button:hover{background:rgba(0,0,0,.4)}
+.jr-sc button.on{background:#75F493;color:#00363F}
+.gn{width:100%;max-width:1000px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.gn-bt{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+.gn-t{margin:0 0 30px;font-size:clamp(2.2rem,6vh,3.4rem);font-weight:700;letter-spacing:-.02em;line-height:1;color:#F1F2F7}
+.gn-ms{display:flex;flex-wrap:wrap;justify-content:center;gap:22px 28px}
+.gn-m{display:flex;flex-direction:column;align-items:center;gap:10px;animation:ptIn .5s ease both}
+.gn-m:nth-child(2){animation-delay:.1s}.gn-m:nth-child(3){animation-delay:.2s}.gn-m:nth-child(4){animation-delay:.3s}.gn-m:nth-child(5){animation-delay:.4s}.gn-m:nth-child(6){animation-delay:.5s}
+.gn-av{width:min(16vh,130px);height:min(16vh,130px);border-radius:50%;overflow:hidden;box-shadow:0 0 0 4px #75F493,0 16px 36px rgba(0,0,0,.4);display:grid;place-items:center;background:#0b4b52;font-size:2rem;font-weight:700}
+.gn-av img{width:100%;height:100%;object-fit:cover}
+.gn-m b{font-size:1rem;font-weight:600;max-width:140px}
 @media (max-width:820px){.nov{grid-template-columns:1fr!important}}
 .btn,.tab,button{box-shadow:none!important}
 </style>
@@ -323,7 +347,7 @@ document.addEventListener("click",e=>{const g=e.target.closest("[data-go]"); if(
 $("eq-n").addEventListener("change",e=>eqFields(+e.target.value));
 $("eq-save").addEventListener("click",()=>{ EQ=[...document.querySelectorAll("#eq-list .eqc")].map((d,i)=>({n:d.querySelector("input").value.trim()||`Equipo ${i+1}`,m:d.querySelector("textarea").value})); store.set("equipos",EQ); renderSim(); $("eq-ok").textContent="✓ Guardados"; setTimeout(()=>$("eq-ok").textContent="",2000); });
 const miembros=e=>e.m.split("\n").map(x=>x.trim()).filter(Boolean).join(", ");
-const ranking=(pts,max)=>{const l=EQ.map((e,i)=>({e,p:pts[i]||0})).sort((a,b)=>b.p-a.p);return `<div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;width:100%">${l.map((x,k)=>`<div style="min-width:180px;background:${k===0&&x.p>0?"var(--lime)":"rgba(255,255,255,.07)"};color:${k===0&&x.p>0?"var(--lime-ink)":"var(--dark-ink)"};border-radius:18px;padding:14px 20px;text-align:center"><div style="font-size:.85rem;font-weight:600">${k===0&&x.p>0?"🏆 ":""}${esc(x.e.n)}</div><div style="font-size:2.6rem;font-weight:800;line-height:1.1">${x.p}${max?`<span style="font-size:1rem;font-weight:600">/${max}</span>`:""}</div>${miembros(x.e)?`<div style="font-size:.75rem;opacity:.75">${esc(miembros(x.e))}</div>`:""}</div>`).join("")}</div>`;};
+const ranking=(pts,max)=>{const l=EQ.map((e,i)=>({e,p:pts[i]||0})).sort((a,b)=>b.p-a.p);return `<div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;width:100%">${l.map((x,k)=>`<div style="min-width:180px;background:${k===0&&x.p>0?"var(--lime)":"rgba(255,255,255,.07)"};color:${k===0&&x.p>0?"var(--lime-ink)":"var(--dark-ink)"};border-radius:18px;padding:14px 20px;text-align:center"><div style="font-size:.85rem;font-weight:600">${k===0&&x.p>0?"🏆 ":""}${esc(x.e.n)}</div><div style="font-size:2.6rem;font-weight:800;line-height:1.1">${x.p}${max?`<span style="font-size:1rem;font-weight:600">/${max}</span>`:""}</div>${typeof eqRep==="function"&&eqRep(x.e)?`<div style="font-size:.75rem;opacity:.8">Rep.: ${esc(eqRep(x.e))}</div>`:""}</div>`).join("")}</div>`;};
 function show(v){
   if(v==="home") v="rof";
   for(const s of ["home","rof","sim","pass","chal"]) $("v-"+s).hidden = s!==v;
@@ -649,7 +673,14 @@ function wheelSVG(){
   let dots=""; for(let k=0;k<12;k++){ const an=k*2*Math.PI/12; const x=c+199*Math.cos(an),y=c+199*Math.sin(an); dots+=`<circle cx="${x}" cy="${y}" r="11" fill="#FFE7A0" opacity=".55" filter="url(#bl)"/><circle cx="${x}" cy="${y}" r="5.5" fill="#FFF6D6"/>`; }
   return `<svg viewBox="0 0 420 420" style="width:100%;height:100%;display:block;overflow:visible"><defs><linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F6F8"/><stop offset=".5" stop-color="#B9C2C9"/><stop offset="1" stop-color="#EEF1F4"/></linearGradient><filter id="bl"><feGaussianBlur stdDeviation="4"/></filter></defs><circle cx="${c}" cy="${c}" r="210" fill="url(#rim)"/><circle cx="${c}" cy="${c}" r="${R+3}" fill="#DDE3E8"/>${s}${dots}</svg>`;
 }
-function confeti(){
+function confetiNavidad(){
+  const box=$("chal-box"), cols=["#d62f3a","#1f9d55","#ffd54a","#ffffff","#b91c2c","#4fd18b"], em=["🎄","⭐","❄️","🎁","🔔","🎅"];
+  for(let i=0;i<110;i++){ const d=document.createElement("i"), x=Math.random()*100, e=i%4===0;
+    d.style.cssText=`position:absolute;left:${x}%;top:-20px;pointer-events:none;z-index:5;font-style:normal;transition:transform ${1.8+Math.random()*1.6}s cubic-bezier(.2,.6,.4,1),opacity 3.4s;`+(e?`font-size:${18+Math.random()*14}px;line-height:1`:`width:${6+Math.random()*6}px;height:${8+Math.random()*10}px;background:${cols[i%cols.length]};border-radius:${Math.random()<.4?"50%":"2px"}`);
+    if(e) d.textContent=em[i%em.length];
+    box.appendChild(d); requestAnimationFrame(()=>{ d.style.transform=`translate(${(Math.random()-.5)*220}px,${box.offsetHeight*(.75+Math.random()*.4)}px) rotate(${Math.random()*540}deg)`; d.style.opacity="0"; }); setTimeout(()=>d.remove(),3600); }
+}
+function confeti(){ if(rueda.res===2) return confetiNavidad();
   const box=$("chal-box"); const cols=["#8FB8FF","#C6A8FF","#FFB38A","#FF9FC2","#FFE08A","#75F493"];
   for(let i=0;i<90;i++){ const d=document.createElement("i"); const x=Math.random()*100;
     d.style.cssText=`position:absolute;left:${x}%;top:-10px;width:${6+Math.random()*6}px;height:${8+Math.random()*8}px;background:${cols[i%cols.length]};border-radius:${Math.random()<.5?"50%":"2px"};pointer-events:none;z-index:5;transition:transform ${1.6+Math.random()*1.4}s cubic-bezier(.2,.6,.4,1),opacity 3s`;
@@ -698,12 +729,25 @@ function renderChal(){
       <div class="timer ${rueda.seg<=300?"low":""}" id="ch-timer" style="font-size:clamp(4rem,14vw,9rem);font-weight:800;line-height:1">${rueda.seg>0?mmss(rueda.seg):"¡Tiempo!"}</div>
       <button class="btn" type="button" data-chal="jur" ${BIG}>Terminamos: al jurado</button>
       <button class="btn ghost" type="button" data-chal="pause">${rueda.running?"Pausar":"Seguir"}</button>`;
-    else { box.innerHTML=`${head}<p class="headline" style="font-size:1.6rem;max-width:none;margin:0">Jurado: de 1 a 5 cada criterio</p>
-      <div style="overflow-x:auto;width:100%;max-width:900px"><table style="width:100%;border-collapse:collapse;text-align:left">
-      <tr><th style="padding:8px">Criterio</th>${EQ.map(e=>`<th style="padding:8px;text-align:center">${esc(e.n)}</th>`).join("")}</tr>
-      ${JURADO.map((c,ci)=>`<tr style="border-top:1px solid rgba(255,255,255,.1)"><td style="padding:8px"><b>${c[0]}</b><div class="muted" style="font-size:.82rem">${c[1]}</div></td>${EQ.map((_,k)=>`<td style="padding:8px;text-align:center"><select data-chsc="${k}-${ci}">${["–",1,2,3,4,5].map(v=>`<option ${String(rueda.sc[k+"-"+ci]||"–")==String(v)?"selected":""}>${v}</option>`).join("")}</select></td>`).join("")}</tr>`).join("")}
-      </table></div><div id="ch-rank" style="width:100%"></div>
-      <button class="btn" type="button" data-chal="back" ${BIG}>Otro challenge</button>`; chRank(); }
+    else if(rueda.paso===5){ const JC=jurCrit(); const pts=EQ.map((_,k)=>JC.reduce((a,_,ci)=>a+(+rueda.sc[k+"-"+ci]||0),0)); const mx=Math.max(...pts); const gan=pts.map((p,k)=>p===mx?k:-1).filter(k=>k>=0);
+      const miembrosDe=e=>(e.m||"").split("\n").map(x=>x.trim()).filter(Boolean);
+      box.innerHTML=`<button type="button" data-chal="jurado" class="jr-back">← Volver al jurado</button>
+      <div class="gn">
+        <p class="kicker" style="margin:0;color:#75F493">/ ${gan.length>1?"EMPATE":"GANADOR"} · ${esc(r[0].toUpperCase())} /</p>
+        <h2 class="gn-t">${gan.map(k=>`Equipo ${k+1}`).join(" y ")}</h2>
+        ${gan.map(k=>{ const ms=miembrosDe(EQ[k]); return `<div class="gn-ms">${ms.map(n=>`<div class="gn-m"><span class="gn-av">${GENTE.includes(n)?`<img src="img/eq/${slug(n)}.jpg" alt="">`:esc(n[0]||"")}</span><b>${esc(n)}</b></div>`).join("")}</div>`; }).join("")}
+        <div class="gn-bt"><button class="btn" type="button" data-chal="mas-confeti" style="min-height:48px;padding:0 26px;font-weight:700">Tirar más confetti 🎉</button><button class="btn ghost" type="button" data-chal="back" style="min-height:48px;padding:0 26px">Otro challenge</button></div>
+      </div>`; }
+    else { const JC=jurCrit();
+      box.innerHTML=`<button type="button" data-chal="back" class="jr-back">← Volver al sorteo</button>
+      <div class="jr">
+        <div class="jr-head"><p class="kicker" style="margin:0">/ JURADO · ${esc(r[0].toUpperCase())}</p><h2 class="jr-t">Puntúen de 1 a 5 cada criterio</h2></div>
+        <div class="jr-tab" style="grid-template-columns:minmax(0,1.5fr) repeat(${EQ.length},minmax(0,1fr))">
+          <div class="jr-h"></div>${EQ.map((e,k)=>{ const rp=eqRep(e); return `<div class="jr-eq jr-h"><b>Equipo ${k+1}</b>${rp?`<span class="jr-rep">${GENTE.includes(rp)?`<img src="img/eq/${slug(rp)}.jpg" alt="">`:""}${esc(rp)}</span>`:""}</div>`; }).join("")}
+          ${JC.map((c,ci)=>`<div class="jr-c"><b>${esc(c[0])}</b><span>${esc(c[1])}</span></div>${EQ.map((_,k)=>`<div class="jr-sc">${[1,2,3,4,5].map(v=>`<button type="button" data-chs="${k}-${ci}" data-v="${v}" class="${+rueda.sc[k+"-"+ci]===v?"on":""}">${v}</button>`).join("")}</div>`).join("")}`).join("")}
+        </div>
+        <button class="btn" type="button" data-chal="ganador" style="min-height:52px;padding:0 32px;font-weight:700">Anunciar ganador</button>
+      </div>`; }
     return;
   }
   const res=rueda.res!=null&&!rueda.girando?RUEDA[rueda.res]:null;
@@ -749,7 +793,13 @@ document.addEventListener("click",e=>{
       if(i<steps) T(step,ms); else T(()=>{ sx.classList.add("p4"); T(()=>{ rueda.girando=false; rueda.res=k; rueda.ver=true; renderChal(); confeti(); },1500); },350); };
     T(step,600); },2900);
 });
-function chRank(){ const pts=EQ.map((_,k)=>JURADO.reduce((a,_,ci)=>a+(+rueda.sc[k+"-"+ci]||0),0)); $("ch-rank").innerHTML=ranking(pts,JURADO.length*5); }
+/* Criterios del jurado: propios del challenge si los hay, si no los generales */
+const JURADO_POR={2:[["Innovación","¿Sorprende? ¿Trae una forma nueva de vivir la Navidad en el producto?"],["Viabilidad","¿Se puede implementar con costos y tiempos razonables?"],["Cantidad y calidad de las aplicaciones","¿En cuántos lugares la aplicaron y qué tan bien resueltos están?"],["Defensa de la propuesta","¿Explicaron dónde, por qué y con qué fundamentos de UX?"]]};
+const jurCrit=()=>JURADO_POR[rueda.res]||JURADO;
+const eqRep=e=>(e.m||"").split("\n").map(x=>x.trim()).filter(Boolean)[0]||"";
+function chRank(){ const JC=jurCrit(); const pts=EQ.map((_,k)=>JC.reduce((a,_,ci)=>a+(+rueda.sc[k+"-"+ci]||0),0)); $("ch-rank").innerHTML=ranking(pts,JC.length*5); }
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-chs]"); if(!b) return; const key=b.dataset.chs, v=+b.dataset.v; rueda.sc[key]=rueda.sc[key]==v?"":v;
+  b.parentElement.querySelectorAll("button").forEach(x=>x.classList.toggle("on",+x.dataset.v===+rueda.sc[key])); chRank(); });
 document.addEventListener("change",e=>{ const c=e.target.closest("[data-chsc]"); if(!c) return; rueda.sc[c.dataset.chsc]=c.value; chRank(); });
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-chal]"); if(!b) return; const a=b.dataset.chal; if(a==="spin") return;
@@ -758,6 +808,9 @@ document.addEventListener("click",e=>{
   else if(a==="go"){ rueda.paso=2; rueda.seg=20*60; rueda.running=true; }
   else if(a==="pause") rueda.running=!rueda.running;
   else if(a==="jur"){ rueda.paso=3; rueda.running=false; }
+  else if(a==="mas-confeti"){ confeti(); return; }
+  else if(a==="ganador"){ rueda.paso=5; setTimeout(confeti,250); }
+  else if(a==="jurado") rueda.paso=3;
   else if(a==="back"){ rueda.paso=0; rueda.ver=false; rueda.sc={}; rueda.running=false; }
   if(rueda.running) chTick=setInterval(()=>{ rueda.seg--; if(rueda.seg<=0){ clearInterval(chTick); rueda.seg=0; rueda.running=false; renderChal(); return; } const tt=$("ch-timer"); tt.textContent=mmss(rueda.seg); tt.classList.toggle("low",rueda.seg<=300); },1000);
   renderChal(); $("v-chal").scrollIntoView({block:"start"});
