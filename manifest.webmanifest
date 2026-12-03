@@ -1,13 +1,13 @@
 {
-  "name": "Juegos del equipo",
-  "short_name": "Juegos",
+  "name": "UX Play",
+  "short_name": "UX Play",
   "description": "Novedades diarias de diseño y desarrollo de apps para banca digital y fintech.",
   "lang": "es-AR",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#2A2B42",
-  "theme_color": "#2A2B42",
+  "background_color": "#004550",
+  "theme_color": "#004550",
   "icons": [
     {
       "src": "icons/icon-192.png",
