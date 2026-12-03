@@ -622,11 +622,11 @@ const PREAMBULO=[
  {que:"Dos temas para la misma interfaz.",donde:"Configuración o según el sistema.",cuando:"Lo elige el usuario o el sistema.",como:"Tokens de color y buen contraste en ambos."}];
 /* Brief corto (reemplaza los 4 bloques del preámbulo y la consigna larga) */
 const briefHTML=b=>`<p class="brief-t">${esc(b.t)}</p><ul class="brief-p">${b.p.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
-const BRIEF={2:{t:"Aplicá la Navidad en BUEPP",p:["Piensen dónde lo van a aplicar y por qué (innovación, costos, etc.)","¿De qué forma? Accesorios, colores, etc.","Plus para los más creativos y las ideas de UX mejor aplicadas (fundamentos)"]}};
+const BRIEF={2:{t:"Aplicá la Navidad en el producto",p:["Piensen dónde lo van a aplicar y por qué (innovación, costos, etc.)","¿De qué forma? Accesorios, colores, etc.","Plus para los más creativos y las ideas de UX mejor aplicadas (fundamentos)"]}};
 const CONSIGNA=[
  "Rediseñen la navegación principal para que el usuario llegue a sus 4 acciones más usadas en un solo toque, sin perderse.",
  "Adapten el dashboard al iPhone Duo: qué se ve cerrado, cómo se reorganiza al abrirlo y qué puede convivir en pantalla sin perder el contexto.",
- "Aplicá la Navidad en BUEPP.",
+ "Aplicá la Navidad en el producto.",
  "Diseñen el momento en que el usuario paga un servicio: la espera mientras se procesa (loader) y la confirmación final. Que sepa qué está pasando y quede tranquilo de que el pago salió.",
  "Diseñen el \"Ver datos\" de la tarjeta y su interacción: cómo el usuario muestra número, vencimiento y código de forma práctica e innovadora.",
  "Diseñen cómo el usuario pasa de modo claro a oscuro: dónde lo elige, cómo se ve el cambio y cómo queda la pantalla de inicio en los dos modos."];
@@ -688,7 +688,7 @@ function renderChal(){
           <div class="xm-gif"><video src="video/navidad-gatitos.mp4" autoplay muted loop playsinline></video></div>
           <div class="xm-tx">
             <p class="xm-k">/ EFEMÉRIDES · EN JUEGO</p>
-            <p class="xm-t">Aplicá la Navidad en BUEPP</p>
+            <p class="xm-t">Aplicá la Navidad en el producto</p>
             <div class="timer xm-timer ${rueda.seg<=300?"low":""}" id="ch-timer">${rueda.seg>0?mmss(rueda.seg):"¡Tiempo!"}</div>
             <div class="xm-bt"><button class="btn ghost" type="button" data-chal="pause" style="min-height:52px;padding:0 26px">${rueda.running?"Pausar":"Seguir"}</button><button class="btn xm-go" type="button" data-chal="jur" style="min-height:52px;padding:0 28px;font-weight:700">Terminamos: al jurado</button></div>
           </div>
