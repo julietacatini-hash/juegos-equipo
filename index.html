@@ -249,6 +249,10 @@ textarea{width:100%;min-height:110px;border-radius:14px;border:1.5px solid var(-
 .gn-av{width:min(16vh,130px);height:min(16vh,130px);border-radius:50%;overflow:hidden;box-shadow:0 0 0 4px #75F493,0 16px 36px rgba(0,0,0,.4);display:grid;place-items:center;background:#0b4b52;font-size:2rem;font-weight:700}
 .gn-av img{width:100%;height:100%;object-fit:cover}
 .gn-m b{font-size:1rem;font-weight:600;max-width:140px}
+.gn-emp{display:grid;gap:16px;width:100%;margin-top:-14px}
+.gn-eq{background:rgba(255,255,255,.06);border-radius:22px;padding:16px 14px 18px}
+.gn-eqn{margin:0 0 14px;font-weight:600;color:#75F493;font-size:1.05rem}
+.gn-ms.sm{gap:14px 12px}.gn-ms.sm .gn-av{width:min(9vh,72px);height:min(9vh,72px);box-shadow:0 0 0 3px #75F493}.gn-ms.sm .gn-m{gap:6px}.gn-ms.sm .gn-m b{font-size:.78rem;max-width:90px;line-height:1.2}
 @media (max-width:820px){.nov{grid-template-columns:1fr!important}}
 .btn,.tab,button{box-shadow:none!important}
 </style>
@@ -733,9 +737,10 @@ function renderChal(){
       const miembrosDe=e=>(e.m||"").split("\n").map(x=>x.trim()).filter(Boolean);
       box.innerHTML=`<button type="button" data-chal="jurado" class="jr-back">← Volver al jurado</button>
       <div class="gn">
-        <p class="kicker" style="margin:0;color:#75F493">/ ${gan.length>1?"EMPATE":"GANADOR"} · ${esc(r[0].toUpperCase())} /</p>
-        <h2 class="gn-t">${gan.map(k=>`Equipo ${k+1}`).join(" y ")}</h2>
-        ${gan.map(k=>{ const ms=miembrosDe(EQ[k]); return `<div class="gn-ms">${ms.map(n=>`<div class="gn-m"><span class="gn-av">${GENTE.includes(n)?`<img src="img/eq/${slug(n)}.jpg" alt="">`:esc(n[0]||"")}</span><b>${esc(n)}</b></div>`).join("")}</div>`; }).join("")}
+        <p class="kicker" style="margin:0;color:#75F493">/ ${gan.length>1?"GANADORES":"GANADOR"} · ${esc(r[0].toUpperCase())} /</p>
+        <h2 class="gn-t">${gan.length>1?"¡Empate!":`Equipo ${gan[0]+1}`}</h2>
+        ${gan.length>1?`<div class="gn-emp" style="grid-template-columns:repeat(${gan.length},minmax(0,1fr))">${gan.map(k=>`<div class="gn-eq"><p class="gn-eqn">Equipo ${k+1}</p><div class="gn-ms sm">${miembrosDe(EQ[k]).map(n=>`<div class="gn-m"><span class="gn-av">${GENTE.includes(n)?`<img src="img/eq/${slug(n)}.jpg" alt="">`:esc(n[0]||"")}</span><b>${esc(n)}</b></div>`).join("")}</div></div>`).join("")}</div>`
+        :`<div class="gn-ms">${miembrosDe(EQ[gan[0]]).map(n=>`<div class="gn-m"><span class="gn-av">${GENTE.includes(n)?`<img src="img/eq/${slug(n)}.jpg" alt="">`:esc(n[0]||"")}</span><b>${esc(n)}</b></div>`).join("")}</div>`}
         <div class="gn-bt"><button class="btn" type="button" data-chal="mas-confeti" style="min-height:48px;padding:0 26px;font-weight:700">Tirar más confetti 🎉</button><button class="btn ghost" type="button" data-chal="back" style="min-height:48px;padding:0 26px">Otro challenge</button></div>
       </div>`; }
     else { const JC=jurCrit();
